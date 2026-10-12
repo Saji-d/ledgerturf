@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <a href="#-overview">Overview</a> · <a href="#-try-it-live">Try it live</a> · <a href="#-highlights">Highlights</a> · <a href="#-roles">Roles</a> · <a href="#-preview">Preview</a> · <a href="#-architecture">Architecture</a> · <a href="#-tech-stack">Tech Stack</a> · <a href="#-getting-started">Getting Started</a> · <a href="#-roadmap">Roadmap</a>
+    <a href="#-overview">Overview</a> · <a href="#-try-it-live">Try it live</a> · <a href="#-highlights">Highlights</a> · <a href="#-roles">Roles</a> · <a href="#-preview">Preview</a> · <a href="#-architecture">Architecture</a> · <a href="#-tech-stack">Tech Stack</a> · <a href="#-getting-started">Getting Started</a>
   </p>
 </div>
 
@@ -162,14 +162,6 @@ flowchart LR
 - **Spatial data:** turf locations are stored as GeoJSON with a MongoDB `2dsphere` index. A `$geoWithin` and `$centerSphere` radius search is implemented but disabled in the deployed build for Vercel stability.
 - **Deployment:** the frontend and the Express backend run as separate Vercel projects. The backend is exported as a serverless function from `api/index.js`.
 
-<details>
-<summary><b>Known gaps</b></summary>
-
-- **Booking race condition:** bookings run an overlap pre-check before a MongoDB transaction writes them. The check is not bound to the transaction session and there is no unique index yet, so two simultaneous requests for the same slot can both succeed.
-- **Registration roles:** the public register endpoint accepts a `role` field and the validator allows `superAdmin`, so role assignment should be restricted server-side.
-
-</details>
-
 <img src="assets/divider.svg" alt="" width="100%">
 
 ## ◈ Tech Stack
@@ -231,8 +223,10 @@ npm run dev --prefix frontend  # Vite dev server
 
 ## ◈ Project Structure
 
+`api/` holds the Vercel entry point, `backend/` the Express API with its models and controllers, and `frontend/` the React app.
+
 <details>
-<summary><b>Show the tree</b></summary>
+<summary>Open the folder map</summary>
 
 ```text
 ledgerturf/
@@ -259,21 +253,16 @@ ledgerturf/
 
 <img src="assets/divider.svg" alt="" width="100%">
 
-## ◈ Roadmap
-
-- [x] Role-based dashboards for players, owners and admins
-- [x] Slot booking with UTC+6 time validation and overlap pre-check
-- [x] Admin approval queue for new listings
-- [ ] Unique index or atomic slot claim to close the booking race
-- [ ] Restrict public registration to the player and owner roles
-- [ ] Re-enable the geo radius search in production
-
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## ◈ Author
 
-**Sajidur Rahman Sajid**, Full-Stack Developer and AI engineer from Dhaka.
+**Sajidur Rahman Sajid**: Full-Stack Developer and AI engineer from Dhaka.<br>
+BSc in CSE at American International University-Bangladesh (AIUB).
 
-[Portfolio](https://www.sajidur.me) · [LinkedIn](https://www.linkedin.com/in/sajidur-rahman-sajid/) · [GitHub](https://github.com/Saji-d) · [Email](mailto:sajidsajidurrahman99@gmail.com)
+<p>
+  <a href="https://www.sajidur.me"><img src="https://img.shields.io/badge/Portfolio-0B0E1A?style=flat-square&logo=googlechrome&logoColor=9B8CFA" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/sajidur-rahman-sajid/"><img src="https://img.shields.io/badge/LinkedIn-0B0E1A?style=flat-square&logo=linkedin&logoColor=8B7CF6" alt="LinkedIn"></a>
+  <a href="https://github.com/Saji-d"><img src="https://img.shields.io/badge/GitHub-0B0E1A?style=flat-square&logo=github&logoColor=EEF0FA" alt="GitHub"></a>
+  <a href="mailto:sajidsajidurrahman99@gmail.com"><img src="https://img.shields.io/badge/Email-0B0E1A?style=flat-square&logo=gmail&logoColor=9B8CFA" alt="Email"></a>
+</p>
 
 <div align="center"><sub>Built for Dhaka's sports community. If you like it, a star helps.</sub></div>
